@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>40 билеттің толық жауаптары — Бағдарламалау, SQL, Жоба басқару</title>
+<style>
+:root{
+  --font-sans:"Inter","Segoe UI",sans-serif;
+  --font-mono:"SFMono-Regular","Consolas","Menlo",monospace;
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#f5f7fb;
+  --color-background-tertiary:#eef2ff;
+  --color-background-info:#dbeafe;
+  --color-border-secondary:#d1d5db;
+  --color-border-tertiary:#e2e8f0;
+  --color-border-info:#93c5fd;
+  --color-text-primary:#1f2937;
+  --color-text-secondary:#475569;
+  --color-text-tertiary:#6b7280;
+  --color-text-info:#1d4ed8;
+  --border-radius-md:16px;
+  --border-radius-lg:22px;
+  --shadow:0 24px 60px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body{margin:0;background:var(--color-background-tertiary);color:var(--color-text-primary);font-family:var(--font-sans);min-height:100vh}
+.wrap{max-width:1024px;margin:0 auto;padding:1rem 16px;font-family:var(--font-sans)}
+.top{margin-bottom:1rem}
+.header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:1.2rem}
+.header h1{font-size:1.65rem;margin:0;color:var(--color-text-primary);line-height:1.2}
+.subtitle{margin:0;margin-top:6px;font-size:0.97rem;color:var(--color-text-secondary);max-width:720px;line-height:1.6}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.sbtn{padding:8px 14px;border:0.5px solid var(--color-border-secondary);border-radius:999px;background:var(--color-background-primary);color:var(--color-text-secondary);font-size:13px;cursor:pointer;transition:all .2s}
+.sbtn:hover{border-color:var(--color-border-info);color:var(--color-text-info)}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:0.75rem;margin-bottom:1rem;flex-wrap:wrap}
+.result-count{font-size:13px;color:var(--color-text-tertiary)}
+.search-row{display:flex;align-items:center;gap:8px;margin-bottom:1rem}
+.search-row input{flex:1;padding:10px 14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{padding:8px 14px;border:0.5px solid var(--color-border-secondary);border-radius:20px;background:var(--color-background-primary);color:var(--color-text-secondary);font-size:13px;cursor:pointer;transition:all .2s}
+.fbtn:hover{background:var(--color-background-secondary)}
+.fbtn.on{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.ticket{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:.75rem;overflow:hidden}
+.thead{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;background:var(--color-background-secondary);user-select:none}
+.thead:hover{background:var(--color-background-tertiary)}
+.tnum{font-size:12px;font-weight:500;padding:2px 10px;border-radius:12px;white-space:nowrap;background:var(--color-background-info);color:var(--color-text-info)}
+.tprev{font-size:13px;color:var(--color-text-secondary);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chev{font-size:16px;color:var(--color-text-tertiary);transition:transform .2s;flex-shrink:0}
+.chev.open{transform:rotate(180deg)}
+.tbody{display:none;padding:14px 16px}
+.tbody.open{display:block}
+.qblock{margin-bottom:1.2rem}
+.qblock:last-child{margin-bottom:0}
+.qlabel{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.qnum{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.4px}
+.badge{font-size:11px;padding:2px 9px;border-radius:10px;font-weight:500}
+.b1{background:#EEEDFE;color:#3C3489}
+.b2{background:#E1F5EE;color:#085041}
+.b3{background:#FAEEDA;color:#633806}
+.qtitle{font-size:13px;color:var(--color-text-secondary);font-style:italic;margin-bottom:6px}
+.answer{font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.answer b{font-weight:500}
+.codeblock{font-family:var(--font-mono);font-size:12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px;margin-top:8px;white-space:pre;overflow-x:auto;line-height:1.6;color:var(--color-text-primary)}
+.divline{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:12px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.tbl th,.tbl td{padding:6px 8px;border:0.5px solid var(--color-border-tertiary);text-align:left;vertical-align:top}
+.tbl th{background:var(--color-background-secondary);font-weight:500}
+.nores{text-align:center;padding:2rem;color:var(--color-text-tertiary);font-size:14px}
+</style>
+<div class="wrap">
+<header class="header">
+  <div>
+    <h1>40 билет — толық жауаптар</h1>
+    <p class="subtitle">Теориялық сұрақтар, жоба/архитектура мәселелері және SQL тапсырмалары бойынша тез табуға, сүзуге және шолу жасауға арналған интерфейс.</p>
+  </div>
+  <div class="actions">
+    <button class="sbtn" type="button" onclick="openAll()">Барлығын ашу</button>
+    <button class="sbtn" type="button" onclick="closeAll()">Барлығын жабу</button>
+  </div>
+</header>
+<div class="top">
+  <div class="search-row">
+    <span style="font-size:17px;color:var(--color-text-tertiary)">🔍</span>
+    <input id="sinp" type="text" placeholder="Билет немесе тақырып бойынша іздеу..." oninput="filt()">
+  </div>
+  <div class="filters">
+    <button class="fbtn on" onclick="sf('all',this)">Барлығы</button>
+    <button class="fbtn" onclick="sf('th',this)">Теориялық</button>
+    <button class="fbtn" onclick="sf('pm',this)">Жоба/Архитектура</button>
+    <button class="fbtn" onclick="sf('sql',this)">SQL тапсырмалары</button>
+  </div>
+  <div class="meta-row">
+    <div class="result-count" id="resultInfo">40 билет табылды</div>
+  </div>
+</div>
+<div id="tlist"></div>
+</div>
+
+<script>
+const T=[
+{n:1,qs:[
+{t:'th',q:'Бағдарламалау тілдерінің классификациясы: төменгі және жоғары деңгейлі тілдер',
+a:`Бағдарламалау тілдері екі негізгі топқа бөлінеді:<br><br>
+<b>Төменгі деңгейлі тілдер (Low-level):</b> Компьютердің аппараттық бөлігіне өте жақын. Оларға машиналық код (0 мен 1) және Ассемблер жатады. Артықшылығы — өте жылдам, жадты аз алады. Кемшілігі — адамға жазу өте күрделі.<br><br>
+<b>Жоғары деңгейлі тілдер (High-level):</b> Адам тіліне жақын. Мысалы: Python, Java, C++, JavaScript. Артықшылығы — жазу, оқу және түсіну оңай. Кемшілігі — машиналық кодқа аударылуға уақыт керек.`},
+{t:'pm',q:'Объектілі-бағытталған бағдарламалаудағы Мұрагерлік (Inheritance) ұғымы',
+a:`Мұрагерлік — ООП-ның негізгі үш тірегінің бірі. Бала класс (derived class) ата-лық класстың (base class) қасиеттері мен әдістерін өзіне қабылдайды. Бұл кодты қайта пайдалануға (reusability) және иерархиялық құрылым жасауға мүмкіндік береді.`},
+{t:'sql',q:'SQL тапсырмасы: Inventory кестесін құру және деректер қосу',
+code:`-- Кестені құру
+CREATE TABLE Inventory (
+    id INT PRIMARY KEY,
+    item_name VARCHAR(100),
+    quantity INT,
+    price DECIMAL(10, 2)
+);
+
+-- 3 жаңа тауар қосу
+INSERT INTO Inventory (id, item_name, quantity, price) VALUES
+(1, 'Laptop', 10, 350000.00),
+(2, 'Mouse', 50, 5000.00),
+(3, 'Keyboard', 30, 12000.00);`}
+]},
+{n:2,qs:[
+{t:'th',q:'Компиляция және интерпретация процестерінің айырмашылығы',
+a:`Жоғары деңгейлі кодты машиналық кодқа аударудың екі жолы:`,
+tbl:[['Сипаттамасы','Компиляция','Интерпретация'],
+['Жұмыс принципі','Бүкіл кодты бірден аударып, .exe файл жасайды','Кодты жолма-жол оқып, бірден орындайды'],
+['Жылдамдық','Орындалу жылдамдығы жоғары','Баяулау (жол сайын аударылады)'],
+['Тілдер','C, C++, Rust, Go','Python, JavaScript, PHP, Ruby']]},
+{t:'pm',q:'Реляциялық деректер базасындағы Сыртқы кілттің (Foreign Key) рөлі',
+a:`Сыртқы кілт (Foreign Key) — екі кесте арасындағы байланысты орнатуға арналған баған. Ол бір кестедегі жазбаның басқа кестедегі (Primary Key бар) жазбамен байланысын қамтамасыз етеді және деректердің тұтастығын (Referential Integrity) сақтайды.`},
+{t:'sql',q:'SQL тапсырмасы: Employees кестесінен жалақысы >150000 жазбаларды шығару',
+code:`SELECT * FROM Employees 
+WHERE salary > 150000;`}
+]},
+{n:3,qs:[
+{t:'th',q:'Деректер құрылымы: Стек (Stack) және Кезек (Queue) ұғымдары',
+a:`<b>Стек (Stack):</b> LIFO (Last In, First Out) принципі — соңғы келген бірінші шығады. Мысал: кітаптар үйіндісі. Call Stack (функциялар шақыруы) үшін қолданылады.<br><br>
+<b>Кезек (Queue):</b> FIFO (First In, First Out) принципі — бірінші келген бірінші шығады. Мысал: дүкендегі кезек. Принтер жұмысын реттеуде қолданылады.`},
+{t:'pm',q:'Бағдарламалық өнімді әзірлеудің өмірлік циклі (SDLC) кезеңдері',
+a:`SDLC (Software Development Life Cycle) — сапалы бағдарламалық өнім жасаудың негізгі кезеңдері:<br><br>
+1. Талаптарды жинау және талдау (Requirements Analysis)<br>
+2. Жүйені жобалау (Design)<br>
+3. Кодтау / Әзірлеу (Coding / Development)<br>
+4. Тестілеу (Testing)<br>
+5. Енгізу және қолданысқа беру (Deployment)<br>
+6. Техникалық қолдау (Maintenance)`},
+{t:'sql',q:'SQL тапсырмасы: Movies кестесін рейтинг бойынша кему ретімен сұрыптау',
+code:`-- Кестені құру
+CREATE TABLE Movies (
+    id INT PRIMARY KEY,
+    title VARCHAR(150),
+    genre VARCHAR(50),
+    rating DECIMAL(3, 1)
+);
+
+-- Рейтинг бойынша кему ретімен
+SELECT * FROM Movies 
+ORDER BY rating DESC;`}
+]},
+{n:4,qs:[
+{t:'th',q:'SQL-дегі DML және DDL командаларының айырмашылығы',
+a:`<b>DDL (Data Definition Language)</b> — деректер қорының құрылымын анықтауға арналған. Командалары: CREATE (құру), ALTER (өзгерту), DROP (жою).<br><br>
+<b>DML (Data Manipulation Language)</b> — кесте ішіндегі деректермен жұмыс. Командалары: SELECT (таңдау), INSERT (қосу), UPDATE (жаңарту), DELETE (өшіру).`},
+{t:'pm',q:'Жобаны басқарудағы Waterfall (Сарқырама) моделінің ерекшелігі',
+a:`Waterfall — жобаны басқарудың классикалық, тізбекті моделі. Кезеңдер қатаң бірінен кейін бірі орындалады: жоспарлау → жобалау → әзірлеу → тестілеу → енгізу. Алдыңғы кезең аяқталмайынша келесіге өтуге болмайды. Талаптар басынан бекітіледі, бірақ өзгерістер енгізу қиын.`},
+{t:'sql',q:"SQL тапсырмасы: Users кестесінен username 'Admin'-нан басталатындарды табу",
+code:`SELECT * FROM Users 
+WHERE username LIKE 'Admin%';`}
+]},
+{n:5,qs:[
+{t:'th',q:'Алгоритмді блок-сызба арқылы бейнелеудің артықшылықтары',
+a:`Блок-сызба (Flowchart) — алгоритмді геометриялық фигуралар арқылы көрнекі бейнелеу. Артықшылықтары:<br><br>
+• Логиканы көрнекі және интуитивті түсінуге мүмкіндік береді<br>
+• Бағдарламалау тіліне тәуелсіз<br>
+• Қателіктерді код жазбай тұрып анықтауға көмектеседі<br>
+• Командалық жұмыста талқылауды жеңілдетеді`},
+{t:'pm',q:'Деректер базасын нормализациялау: Үшінші нормальдық форма (3NF)',
+a:`Кесте 3NF-ке сәйкес болуы үшін:<br><br>
+• 2NF талабын орындауы керек<br>
+• Транзитивті тәуелділік болмауы тиіс (алғашқы кілт емес баған басқа алғашқы кілт емес бағанға тәуелді болмасын)<br>
+• Барлық атрибуттар тек қана алғашқы кілтке тәуелді болуы тиіс`},
+{t:'sql',q:'SQL тапсырмасы: Orders кестесінен customer_id бойынша жалпы соманы есептеу',
+code:`SELECT customer_id, SUM(order_amount) AS total_sum 
+FROM Orders 
+GROUP BY customer_id;`}
+]},
+{n:6,qs:[
+{t:'th',q:'SQL-дегі транзакциялардың ACID қасиеттері',
+a:`ACID — транзакциялардың сенімділігін қамтамасыз ететін 4 негізгі талап:<br><br>
+<b>Atomicity (Атомдылық):</b> Транзакция толық орындалады немесе мүлдем орындалмайды.<br>
+<b>Consistency (Сәйкестік):</b> Транзакция аяқталғанда база дұрыс күйге өтеді, ережелер бұзылмайды.<br>
+<b>Isolation (Оқшаулану):</b> Параллель транзакциялар бір-біріне әсер етпейді.<br>
+<b>Durability (Тұрақтылық):</b> Сақталған өзгерістер жүйе істен шыққанда да қалады.`},
+{t:'pm',q:'Микросервистік архитектура және оның модульдік бағдарламалаумен байланысы',
+a:`Микросервистік архитектура — үлкен қосымшаны дербес, желі арқылы байланысатын шағын сервистерге бөлу. Модульдік бағдарламалаудың логикалық жалғасы: модульдік бағдарламалауда код бір жоба ішінде функциялар мен пакеттерге бөлінсе, микросервистерде бұл модульдер дербес жұмыс істейтін жеке бағдарламаларға айналады.`},
+{t:'sql',q:'SQL тапсырмасы: Students кестесіне email бағанын қосу',
+code:`ALTER TABLE Students 
+ADD email VARCHAR(100) NOT NULL;`}
+]},
+{n:7,qs:[
+{t:'th',q:'Іздеу алгоритмдері: Сызықтық және бинарлық іздеу',
+a:`<b>Сызықтық іздеу (Linear Search):</b> Массивтің басынан аяғына дейін әр элементті тексереді. Кез келген массивде жұмыс істейді. Күрделілігі — O(n).<br><br>
+<b>Бинарлық іздеу (Binary Search):</b> Тек сұрыпталған массивде қолданылады. Массивті ортасынан бөліп, іздеген мән үлкен/кіші екенін анықтап жартысын алып тастайды. Күрделілігі — O(log n), өте жылдам.`},
+{t:'pm',q:'Git сияқты нұсқаларды басқару жүйелерінің маңызы',
+a:`Git (VCS) кодтың барлық өзгерістер тарихын сақтайды. Маңызы:<br><br>
+• Кез келген уақытта кодтың ескі нұсқасына кері қайтуға болады<br>
+• Бірнеше әзірлеушіге бір жобада қатар жұмыс істеуге мүмкіндік береді (branches арқылы)<br>
+• Кімнің, қашан, қандай өзгеріс енгізгенін бақылауға көмектеседі`},
+{t:'sql',q:'SQL тапсырмасы: Staff кестесімен LEFT JOIN, бөлімі жоқтарды табу',
+code:`SELECT Staff.*, Departments.department_name 
+FROM Staff 
+LEFT JOIN Departments ON Staff.department_id = Departments.id 
+WHERE Staff.department_id IS NULL;`}
+]},
+{n:8,qs:[
+{t:'th',q:'Деректер базасындағы Индекстер және олардың сұраныс жылдамдығына әсері',
+a:`Индекс — кітаптың мазмұны сияқты, іздеуді тездетуге арналған арнайы құрылым (көбіне B-Tree). SELECT сұраныстарын еселеп жылдамдатады.<br><br>
+Алайда, индексті тым көп қосу: базаның көлемін үлкейтеді және INSERT/UPDATE кезінде жазу жылдамдығын баяулатады (индекс қайта есептеледі).`},
+{t:'pm',q:'Scrum әдістемесіндегі Sprint ұғымы',
+a:`Sprint — Agile/Scrum шеңберіндегі бекітілген қысқа уақыт аралығы (1-4 апта). Осы уақытта команда жоспарланған тапсырмаларды орындап, соңында дайын, жұмыс істейтін бағдарламалық өнімнің бөлшегін (increment) көрсетуі тиіс.`},
+{t:'sql',q:'SQL тапсырмасы: Products кестесінен бағасы 50000-200000 аралығындағы тауарлар',
+code:`SELECT * FROM Products 
+WHERE price BETWEEN 50000 AND 200000;`}
+]},
+{n:9,qs:[
+{t:'th',q:'Бағдарламалаудағы функциялар мен процедуралардың айырмашылығы',
+a:`<b>Функция (Function):</b> Шақырылған жеріне міндетті түрде мән қайтарады (return операторы арқылы).<br><br>
+<b>Процедура (Procedure):</b> Белгілі іс-әрекеттер орындайды, бірақ мән қайтармайды (кейбір тілдерде void функция деп аталады).`},
+{t:'pm',q:'Клиент-сервер архитектурасының жұмыс істеу принципі',
+a:`Екі негізгі компонент:<br><br>
+<b>Клиент:</b> Пайдаланушы интерфейсі (браузер, мобильді қосымша). Серверге сұраныс (Request) жібереді.<br><br>
+<b>Сервер:</b> Сұранысты қабылдап өңдейді, деректер базасымен жұмыс істейді және клиентке жауап (Response) қайтарады.`},
+{t:'sql',q:'SQL тапсырмасы: Logins кестесінен 2023 жылға дейінгі ескі жазбаларды жою',
+code:`DELETE FROM Logins 
+WHERE login_date < '2023-01-01';`}
+]},
+{n:10,qs:[
+{t:'th',q:'Ақпараттық қауіпсіздік: SQL Injection-нан қорғану жолдары',
+a:`SQL Injection — зиянды SQL кодын енгізу өрістеріне жазу арқылы базаны басқару шабуылы. Қорғану жолдары:<br><br>
+• Параметрленген сұраныстарды (Prepared Statements) пайдалану<br>
+• ORM (Object-Relational Mapping) жүйелерін қолдану<br>
+• Пайдаланушы деректерін қатаң валидациялау және фильтрациялау`},
+{t:'pm',q:'Реляциялық емес (NoSQL) деректер базаларының түрлері',
+a:`<b>Document-oriented:</b> Деректерді JSON/BSON форматындағы құжаттар ретінде сақтайды. Мысал: MongoDB.<br><br>
+<b>Key-Value (Кілт-мән):</b> Ең қарапайым түрі, мәнге бірегей кілт сәйкес. Өте жылдам, кэштеуге ыңғайлы. Мысал: Redis.`},
+{t:'sql',q:'SQL тапсырмасы: Students және Courses кестелерін біріктіретін VIEW құру',
+code:`CREATE VIEW CourseDetails AS 
+SELECT Students.name AS student_name, Courses.course_name 
+FROM Students 
+JOIN StudentCourses ON Students.id = StudentCourses.student_id
+JOIN Courses ON StudentCourses.course_id = Courses.id;`}
+]},
+{n:11,qs:[
+{t:'th',q:'Бағдарламалаудағы Рекурсия ұғымы және оның қолданылуы',
+a:`Рекурсия — функцияның өз-өзін ішінде қайта шақыруы. Міндетті түрде <b>тоқтау шарты (base case)</b> болуы керек, болмаса шексіз цикл (stack overflow) болады.<br><br>
+Қолданылуы: факториал есептеу, Фибоначчи сандары, ағаш тәрізді деректер құрылымын аралау.`},
+{t:'pm',q:'Программалық қамтамасыз етуді тестілеудің түрлері (Unit, Integration)',
+a:`<b>Unit Testing (Модульдік тестілеу):</b> Бағдарламаның ең кіші бөліктерін (жекелеген функцияларды) бөлек алып тексеру.<br><br>
+<b>Integration Testing (Интеграциялық тестілеу):</b> Жеке модульдер мен компоненттердің бір-бірімен біріккенде дұрыс жұмыс істейтінін тексеру.`},
+{t:'sql',q:"SQL тапсырмасы: Customers кестесін құру, тек 'Almaty' қаласын шығару",
+code:`CREATE TABLE Customers (
+    id INT PRIMARY KEY,
+    name VARCHAR(100),
+    city VARCHAR(50)
+);
+
+SELECT * FROM Customers 
+WHERE city = 'Almaty';`}
+]},
+{n:12,qs:[
+{t:'th',q:'SQL-дегі Transaction Isolation Levels (Транзакция оқшаулану деңгейлері)',
+a:`4 негізгі деңгей:<br><br>
+<b>Read Uncommitted:</b> Ең төменгі, бекітілмеген деректерді оқиды (Dirty read болады).<br>
+<b>Read Committed:</b> Тек бекітілген деректерді оқиды.<br>
+<b>Repeatable Read:</b> Бір транзакция ішінде деректер өзгермейді.<br>
+<b>Serializable:</b> Ең жоғары деңгей, транзакциялар кезекпен орындалады. Баяу.`},
+{t:'pm',q:'COMMIT және ROLLBACK командаларының маңызы',
+a:`<b>COMMIT:</b> Транзакция барысындағы барлық өзгерістерді базаға біржолата сақтайды.<br><br>
+<b>ROLLBACK:</b> Транзакция кезінде қате кетсе, барлық өзгерістерді бас тартып, базаны транзакция басталғанға дейінгі күйіне қайтарады.`},
+{t:'sql',q:'SQL тапсырмасы: Products кестесіндегі барлық тауарлардың бағасын 10%-ға төмендету',
+code:`UPDATE Products 
+SET price = price * 0.90;`}
+]},
+{n:13,qs:[
+{t:'th',q:'ООП-тың Инкапсуляция принципі және оның іске асырылуы',
+a:`Инкапсуляция — класстың ішкі деректерін жасырып, оларға тек арнайы әдістер (getter/setter) арқылы қолжетімділік беру. Мақсаты: деректерді кездейсоқ өзгертуден қорғау, кодты модульдік ету.<br><br>
+<b>private:</b> тек класс ішінде | <b>protected:</b> класс және туындылар | <b>public:</b> кез келген жерден`},
+{t:'pm',q:'Agile және Waterfall модельдерінің негізгі айырмашылықтары',
+a:`<b>Waterfall:</b> Тізбекті, кезеңдер бірінен кейін бірі. Талаптар басынан бекітіледі. Өзгертулер қиын. Ұзақ жобаларда тиімді.<br><br>
+<b>Agile:</b> Итеративті, спринттер арқылы. Талаптар өзгере алады. Жылдам жауап береді. Тапсырыс берушімен тығыз жұмыс.`},
+{t:'sql',q:'SQL тапсырмасы: Employees кестесіндегі жалақы диапазонын тексеру',
+code:`SELECT * FROM Employees 
+WHERE salary BETWEEN 200000 AND 500000 
+ORDER BY salary DESC;`}
+]},
+{n:14,qs:[
+{t:'th',q:'ООП-тың Полиморфизм принципі және оның артықшылықтары',
+a:`Полиморфизм — бір интерфейс арқылы әр түрлі нысандармен жұмыс істей алу қабілеті.<br><br>
+<b>Статикалық (compile-time):</b> Функция/оператор үстемежүктелуі (overloading).<br>
+<b>Динамикалық (runtime):</b> Виртуалды функциялар арқылы (overriding).<br><br>
+Артықшылықтары: кодты қайта пайдалану, икемділік, жаңа функционал оңай қосу.`},
+{t:'pm',q:'Деректер базасын жобалаудағы ER-диаграмма (Entity-Relationship) рөлі',
+a:`ER-диаграмма — нысандар (кестелер) мен олардың арасындағы байланыстарды графикалық бейнелеу. Жобалаудың алдын ала кезеңінде деректер қорының логикалық құрылымын анықтауға мүмкіндік береді. Нысандар тіктөртбұрышпен, атрибуттар сопақшамен, байланыстар ромбымен белгіленеді.`},
+{t:'sql',q:'SQL тапсырмасы: Orders кестесінен белгілі клиенттің тапсырыстарын санау',
+code:`SELECT customer_id, COUNT(*) AS order_count
+FROM Orders
+GROUP BY customer_id
+HAVING COUNT(*) > 3;`}
+]},
+{n:15,qs:[
+{t:'th',q:'Бағдарламалаудағы массивтер мен байланысқан тізімдердің (Linked List) айырмашылығы',
+a:`<b>Массив (Array):</b> Жадта қатарлас орналасады. Индекс бойынша жылдам қолжетімді — O(1). Өлшемі тұрақты (статикалық). Ортасына элемент қосу/өшіру баяу — O(n).<br><br>
+<b>Байланысқан тізім (Linked List):</b> Элементтер жадтың кез келген жерінде. Басына/аяғына қосу жылдам — O(1). Іздеу баяу — O(n).`},
+{t:'pm',q:'Бағдарламаны тестілеудегі White-box және Black-box тестілеу айырмашылығы',
+a:`<b>Black-box тестілеу:</b> Тестілеуші кодтың ішкі құрылымын білмейді, тек кіріс пен шықты тексереді. Функционалдық тестілеу.<br><br>
+<b>White-box тестілеу:</b> Тестілеуші кодты толық біледі, ішкі жолдарды тексереді. Код жабыны (code coverage) жоғары болуы мақсатталады.`},
+{t:'sql',q:"SQL тапсырмасы: Employees кестесінен 'IT' бөлімін шығару",
+code:`SELECT * FROM Employees 
+WHERE department = 'IT'
+ORDER BY name ASC;`}
+]},
+{n:16,qs:[
+{t:'th',q:'Бағдарламалаудағы хэш-функциялар және олардың қолданылуы',
+a:`Хэш-функция — кіріс деректерін тұрақты ұзындықтағы сандық кодқа (хэш) айналдыратын функция. Қасиеттері: бірдей кіріс — бірдей хэш; кіші өзгеріс — мүлде басқа хэш; кері аудару мүмкін емес.<br><br>
+Қолданылуы: деректер базасы индекстері, парольдерді сақтау (SHA-256), файлдардың тұтастығын тексеру.`},
+{t:'pm',q:'CI/CD (Continuous Integration / Continuous Deployment) дегеніміз не',
+a:`<b>CI (Continuous Integration):</b> Командадағы барлық әзірлеушілер кодын жиі (күнделікті) ортақ репозиторийге біріктіреді, автоматты тестілеу іске қосылады.<br><br>
+<b>CD (Continuous Deployment):</b> Тестілерден өткен код автоматты түрде өндірістік серверге жіберіледі. Нәтижесінде жаңа функционал пайдаланушыларға жылдам жетеді.`},
+{t:'sql',q:'SQL тапсырмасы: Products кестесінен санаты бойынша топтастыру',
+code:`SELECT category, COUNT(*) AS total, AVG(price) AS avg_price
+FROM Products
+GROUP BY category
+ORDER BY total DESC;`}
+]},
+{n:17,qs:[
+{t:'th',q:'Объектілі-бағытталған бағдарламалаудағы Абстракция принципі',
+a:`Абстракция — нысанның тек маңызды қасиеттері мен мінез-құлқын ашып, іске асырудың ішкі бөлшектерін жасыру. Пайдаланушы автомобильді жүргізуде нақты қозғалтқыш жұмысын білмейді, тек педаль мен рульді пайдаланады.<br><br>
+C++ та abstract class (таза виртуалды функциялар), Java-да interface арқылы іске асырылады.`},
+{t:'pm',q:'DevOps мәдениеті және оның артықшылықтары',
+a:`DevOps — бағдарламашылар (Dev) мен жүйелік администраторлар (Ops) арасындағы ынтымақтастықты арттыру мәдениеті мен тәжірибесі. Артықшылықтары: жаңа нұсқаларды жылдам шығару, тұрақты сапа, автоматтандыру арқылы адам қателіктерін азайту.`},
+{t:'sql',q:'SQL тапсырмасы: Customers кестесінен шаһарлар тізімін DISTINCT арқылы шығару',
+code:`SELECT DISTINCT city FROM Customers
+ORDER BY city ASC;`}
+]},
+{n:18,qs:[
+{t:'th',q:'Техникалық құжаттаманың жобаны тапсырудағы маңызы',
+a:`Техникалық құжаттама (Documentation) — жобаның архитектурасы, код құрылымы және орнату нұсқаулығы жазылған құжат.<br><br>
+Маңызы: болашақта бағдарламаны қолдауды жеңілдетеді, жаңа мамандардың жобаға тез кіруін қамтамасыз етеді, бизнес мақсаттары мен техникалық шешімдердің байланысын сақтайды.`},
+{t:'pm',q:'Авторлар мен кітаптар байланысын деректер базасында модельдеу',
+a:`Авторлар мен кітаптар арасында "Бір-ден-Кепке" (One-to-Many) байланыс. Бір автордың бірнеше кітабы болуы мүмкін. Books кестесінде author_id сыртқы кілті арқылы байланыс орнатылады.`},
+{t:'sql',q:'SQL тапсырмасы: Авторлар мен олардың кітап санын санау',
+code:`SELECT Authors.name, COUNT(Books.id) AS total_books 
+FROM Authors 
+LEFT JOIN Books ON Authors.id = Books.author_id 
+GROUP BY Authors.id, Authors.name;`}
+]},
+{n:19,qs:[
+{t:'th',q:'Модульдік бағдарламалаудың негізгі артықшылықтары',
+a:`Модульдік бағдарламалау — бағдарламаны дербес функционалды блоктарға (модульдерге) бөлу. Артықшылықтары:<br><br>
+• Кодты оқу және түсіну жеңілдейді<br>
+• Бір модульді басқа жобаларда қайта пайдалануға болады<br>
+• Қателерді іздеу және жөндеу оңайырақ<br>
+• Командалық жұмысты жеңілдетеді`},
+{t:'pm',q:'Программалық модульдердің инкапсуляциясы',
+a:`Инкапсуляция — модульдің ішкі құрылымы мен жұмыс логикасын сыртқы әлемнен жасырып, тек арнайы интерфейстер (функциялар) арқылы байланысуға рұқсат беру. Сырттан келетін кездейсоқ өзгерістерден қорғайды.`},
+{t:'sql',q:'SQL тапсырмасы: Sales кестесінен орташадан жоғары мәндерді шығару',
+code:`SELECT * FROM Sales 
+WHERE sale_amount > (SELECT AVG(sale_amount) FROM Sales);`}
+]},
+{n:20,qs:[
+{t:'th',q:'Big Data (Үлкен деректер) ұғымы және оны өңдеу қиындықтары',
+a:`Big Data — дәстүрлі деректер қорымен өңдеу мүмкін емес, үлкен көлемдегі, жылдам өсетін, әртүрлі құрылымдағы деректер жиынтығы.<br><br>
+Қиындықтары: үлкен серверлік қуаттылық қажеттілігі, өңдеу жылдамдығының төмендігі, құрылымсыз деректерді талдаудың күрделілігі. Шешімдер: Hadoop, Spark, NoSQL базалары.`},
+{t:'pm',q:'Параметрленген сұраныстар және олардың қауіпсіздігі',
+a:`Параметрленген сұраныстарда (Prepared Statements) SQL коды мен пайдаланушы деректері бөлек өңделеді. Сервер алдымен кодты компиляциялайды, содан кейін мәндерді жай мәтін ретінде қояды — зиянды кодты SQL пәрмені ретінде орындауға жол бермейді (SQL Injection-дан қорғайды).`},
+{t:'sql',q:'SQL тапсырмасы: Транзакция — ROLLBACK арқылы өзгерістерді болдырмау',
+code:`START TRANSACTION;
+
+UPDATE Transactions 
+SET amount = amount - 500 
+WHERE id = 1;
+
+ROLLBACK;`}
+]},
+{n:21,qs:[
+{t:'th',q:'Бағдарламалаудағы стандартты кітапханалардың рөлі және оларды қосу жолдары',
+a:`Стандартты кітапханалар — тілмен бірге келетін дайын функциялар мен кластар жиынтығы. Уақыт үнемдейді, дайын шешімдерді қолданады.<br><br>
+Қосу жолдары: Python-да <code>import math</code>, C++-та <code>#include &lt;iostream&gt;</code>, Java-да <code>import java.util.ArrayList</code> арқылы.`},
+{t:'pm',q:'Командалық жұмыстағы рөлдерді бөлу: Әзірлеуші, Тестілеуші, Жоба менеджері',
+a:`<b>Әзірлеуші (Developer):</b> Техникалық тапсырмаға сәйкес бағдарлама кодын жазады.<br><br>
+<b>Тестілеуші (QA/Tester):</b> Дайын кодты тексеріп, қателерді (багтарды) табады, сапаны бақылайды.<br><br>
+<b>Жоба менеджері (Project Manager):</b> Жұмыс процесін ұйымдастырады, дедлайндарды бақылайды, команда мен тапсырыс беруші арасында байланыс орнатады.`},
+{t:'sql',q:'SQL тапсырмасы: LEFT JOIN және RIGHT JOIN айырмашылығы',
+code:`-- LEFT JOIN: Сол жақ кестенің (Teachers) барлық жазбасы
+SELECT Teachers.name, Courses.course_name 
+FROM Teachers 
+LEFT JOIN Courses ON Teachers.id = Courses.teacher_id;
+
+-- RIGHT JOIN: Оң жақ кестенің (Courses) барлық жазбасы
+SELECT Teachers.name, Courses.course_name 
+FROM Teachers 
+RIGHT JOIN Courses ON Teachers.id = Courses.teacher_id;`}
+]},
+{n:22,qs:[
+{t:'th',q:'Блок-сызбалардағы шартты тексеру (ромб) және циклдік процестердің бейнеленуі',
+a:`Блок-сызбаларда логикалық шарттар (мысалы, X > 0 болса?) <b>ромб</b> фигурасымен бейнеленеді. Ромбтан екі сызық шығады: «Иә» (True) және «Жоқ» (False).<br><br>
+Циклдік процестер шарт нәтижесіне байланысты сызықтың артқа (алдыңғы блоктарға) бағытталуы арқылы көрсетіледі (кері байланыс).`},
+{t:'pm',q:"SQL-дегі қауіпсіздік: GRANT командасы арқылы пайдаланушыларға рұқсат беру",
+a:`Деректер базасында пайдаланушылардың құқықтарын шектеу үшін GRANT командасы қолданылады. Мысалы, белгілі пайдаланушыға тек белгілі кестені оқу рұқсатын беруге болады.<br><br>
+<code>GRANT SELECT ON table_name TO 'username';</code>`},
+{t:'sql',q:'SQL тапсырмасы: v_OrderSummary VIEW құру',
+code:`CREATE VIEW v_OrderSummary AS 
+SELECT Orders.id AS order_id, 
+       Customers.name AS customer_name, 
+       Orders.order_date 
+FROM Orders 
+JOIN Customers ON Orders.customer_id = Customers.id;`}
+]},
+{n:23,qs:[
+{t:'th',q:'Веб-қосымшалардың деректер базасымен байланысу архитектурасы',
+a:`3 деңгейлі (3-tier) архитектура:<br><br>
+<b>Клиенттік бөлім (Frontend):</b> Пайдаланушы интерфейсі.<br>
+<b>Серверлік бөлім (Backend):</b> Бизнес-логика (Node.js, Python, Java). Арнайы драйверлер немесе ORM арқылы базаға қосылады.<br>
+<b>Деректер базасы:</b> Сұраныстарды қабылдап, деректерді өңдеп қайтарады.`},
+{t:'pm',q:'Деректер базасы архитектурасындағы тапсырмалардың иерархиялық байланысы',
+a:`"Аталық-балалық" (Parent-Child) принципімен тапсырмалар бағынышты болады. Бас тапсырма орындалмайынша, оған тәуелді ішкі тапсырмалар іске қосылмайды. Деректер деңгейінде Foreign Key арқылы реттеледі.`},
+{t:'sql',q:'SQL тапсырмасы: Sales кестесінен DISTINCT тұтынушы тізімі',
+code:`SELECT DISTINCT customer_id FROM Sales;`}
+]},
+{n:24,qs:[
+{t:'th',q:'Деректерді басқару жүйелерінің (ДББЖ) негізгі функциялары',
+a:`<b>Сақтау (Storage):</b> Деректерді жадта оңтайлы, реттелген физикалық түрде сақтау.<br><br>
+<b>Өңдеу (Processing):</b> Іздеу, өзгерту, қосу және жою мүмкіндігі.<br><br>
+<b>Қорғау (Security):</b> Рұқсатсыз кіруден қорғау, рөлдерді бөлу, деректерді қалпына келтіру.`},
+{t:'pm',q:'Draw.io, Lucidchart, MS Visio схема бағдарламаларын салыстыру',
+a:`<b>Draw.io:</b> Тегін, тіркелусіз, қарапайым схемалар үшін.<br>
+<b>Lucidchart:</b> Интерфейсі ыңғайлы, ақылы нұсқасы командалық жұмысқа арналған.<br>
+<b>MS Visio:</b> Локальді, корпоративті стандарт, күрделі диаграммалар үшін.`},
+{t:'sql',q:'SQL тапсырмасы: Products кестесінен ең қымбат баға мен жалпы запасты табу',
+code:`SELECT MAX(price) AS expensive_price, 
+       SUM(quantity) AS total_stock 
+FROM Products;`}
+]},
+{n:25,qs:[
+{t:'th',q:'Модульдік құрылымның бағдарламаның техникалық қолдауына тигізетін әсері',
+a:`Модульдік құрылым техникалық қолдауды барынша жеңілдетеді. Бір бөлігінде қате шықса немесе жаңа функция қосу керек болса, бүкіл бағдарламаны өзгертпей, тек сол нақты модуль ішінде жұмыс жеткілікті. Басқа жүйелердің бұзылу қаупін азайтады.`},
+{t:'pm',q:'SQL-дегі ішкі сұраныстарды (Subqueries) оңтайландыру принциптері',
+a:`Ішкі сұраныстар үлкен кестелерде баяу. Оңтайландыру жолдары:<br><br>
+• Ішкі сұранысты JOIN операторына ауыстыру<br>
+• IN орнына EXISTS пайдалану тиімдірек (EXISTS алғашқы сәйкестіктен кейін іздеуді тоқтатады)`},
+{t:'sql',q:"SQL тапсырмасы: Staff кестесінен жалақысы >300000 және Atyrau немесе Aktau қаласындағылар",
+code:`SELECT * FROM Staff 
+WHERE salary > 300000 
+  AND city IN ('Atyrau', 'Aktau');`}
+]},
+{n:26,qs:[
+{t:'th',q:'Императивтік және Декларативтік бағдарламалаудың басты айырмашылығы',
+a:`<b>Императивтік бағдарламалау:</b> Компьютерге нәтижеге жету үшін қадамдарды егжей-тегжейлі түсіндіреді ("Қалай жасау керек?"). Мысал: C++, Java, Python-дағы циклдер.<br><br>
+<b>Декларативтік бағдарламалау:</b> Нақты қадамдарсыз тек соңғы нәтиже анықталады ("Не алу керек?"). Мысал: SQL сұраныстары, HTML.`},
+{t:'pm',q:'Тізімдерді сұрыптау және элементтерді іздеу алгоритмдері',
+a:`Сұрыптау алгоритмдері элементтерді өсу/кему ретімен орналастырады.<br><br>
+<b>Bubble Sort:</b> Қарапайым, O(n²). <b>Quick Sort:</b> Тиімді, O(n log n) орташа. <b>Merge Sort:</b> Тұрақты O(n log n).<br><br>
+Сұрыпталған тізімде Бинарлық іздеу O(log n) жылдамдықпен жұмыс істейді.`},
+{t:'sql',q:'SQL тапсырмасы: Кесте мен баған атын өзгерту',
+code:`-- Кесте атын өзгерту
+ALTER TABLE Inventory RENAME TO Warehouse;
+
+-- Баған атын өзгерту
+ALTER TABLE Warehouse RENAME COLUMN item_title TO product_name;`}
+]},
+{n:27,qs:[
+{t:'th',q:'Жобаларды басқарудың өмірлік циклі: 5 негізгі фаза',
+a:`<b>Бастау (Initiation):</b> Жобаның мақсаты мен концепциясы анықталады.<br>
+<b>Жоспарлау (Planning):</b> Тапсырмалар, мерзімдер, бюджет есептеледі.<br>
+<b>Орындау (Execution):</b> Команда өнімді әзірлейді.<br>
+<b>Бақылау (Monitoring & Control):</b> Жоспардан ауытқушылықтар тексеріліп, түзетіледі.<br>
+<b>Жабу (Closing):</b> Өнім тапсырылады, қорытынды жасалады.`},
+{t:'pm',q:'Деректердің бүтіндігі (Data Integrity) және реляциялық базадағы маңызы',
+a:`Деректердің бүтіндігі — базадағы ақпараттың дәлдігі, толықтығы және сенімділігі.<br><br>
+Іске асырылуы: Primary Key (бірегейлік), Foreign Key (кестелер байланысы), NOT NULL (бос мән болмасын), CHECK (мән шарты) шектеулері арқылы.`},
+{t:'sql',q:'SQL тапсырмасы: UNION — Students және Graduates аттарын біріктіру',
+code:`SELECT name FROM Students 
+UNION 
+SELECT name FROM Graduates;`}
+]},
+{n:28,qs:[
+{t:'th',q:'Хэш-таблицалардағы коллизия (collision) дегеніміз не және оны шешу әдістері',
+a:`Коллизия — хэш-функция әртүрлі екі кілтке бірдей хэш-код беретін жағдай.<br><br>
+<b>Шынжырлау (Chaining):</b> Бір индекс астындағы элементтерді байланысқан тізім (Linked List) ретінде сақтайды.<br>
+<b>Ашық адрестеу (Open Addressing):</b> Бос ұяшық тапқанша келесі ұяшықтарды тізбектей тексереді.`},
+{t:'pm',q:'SQL-дегі DEFAULT шектеуінің мақсаты',
+a:`DEFAULT шектеуі — жаңа жазба қосқанда белгілі бағанның мәні көрсетілмесе, автоматты алдын ала мәнді меншіктейді.<br><br>
+Мысал: тіркелу уақытына ағымдағы уақытты автоматты қою: <code>created_at DATETIME DEFAULT NOW()</code>`},
+{t:'sql',q:'SQL тапсырмасы: Payments кестесінен желтоқсан 2024 төлемдерін табу',
+code:`SELECT * FROM Payments 
+WHERE EXTRACT(MONTH FROM payment_date) = 12 
+  AND EXTRACT(YEAR FROM payment_date) = 2024;`}
+]},
+{n:29,qs:[
+{t:'th',q:'Нысанға бағытталған бағдарламалаудың заманауи IT-индустриядағы маңызы',
+a:`ООП кодты шынайы өмірдегі нысандар ретінде модельдеуге мүмкіндік береді. Үлкен жобаларды басқаруды жеңілдетеді.<br><br>
+Инкапсуляция — деректерді қорғайды. Мұрагерлік — кодты қайта пайдалануды қамтамасыз етеді. Полиморфизм — икемді, кеңейтілетін жүйелер жасайды.`},
+{t:'pm',q:"SQL-дегі VIEW нысанының деректер құпиялылығын сақтаудағы рөлі",
+a:`VIEW (виртуалды кесте) — пайдаланушыларға негізгі кестенің тек рұқсат етілген бағандарын ғана көрсетуге мүмкіндік береді.<br><br>
+Мысал: қызметкерлер кестесінен жалақы мен ЖСН-ды жасырып, тек аты-жөні мен бөлімін VIEW арқылы бөлек ашуға болады.`},
+{t:'sql',q:'SQL тапсырмасы: Stock кестесінен орташадан арзан тауарларды табу',
+code:`SELECT * FROM Stock 
+WHERE price < (SELECT AVG(price) FROM Stock);`}
+]},
+{n:30,qs:[
+{t:'th',q:'Модульдер арасындағы байланыстарды (coupling) құжаттаудың маңызы',
+a:`Байланысу (Coupling) — модульдердің бір-біріне тәуелділік деңгейі. Құжаттау арқылы бір модуль өзгергенде қай жерлерде қате кетуі мүмкін екенін алдын ала анықтауға болады.<br><br>
+Идеалды жағдайда байланыс төмен (Loose Coupling) болуы тиіс — бұл жүйені оңай өзгертуге және кеңейтуге мүмкіндік береді.`},
+{t:'pm',q:'SQL-де тапсырмалардың орындалу ретін модельдеу және бақылау',
+a:`Үлкен сұраныстардың орындалу ретін бақылау үшін: ішкі сұраныстардың иерархиясы, триггерлердің іске қосылу реті және транзакция деңгейлері қолданылады. Деректердің өзара тәуелділігін дұрыс сақтау үшін маңызды.`},
+{t:'sql',q:'SQL тапсырмасы: Банктік транзакцияны COMMIT арқылы бекіту',
+code:`START TRANSACTION;
+
+-- Бірінші шоттан ақша азайту
+UPDATE Accounts 
+SET balance = balance - 10000 
+WHERE account_id = 'A_ACCOUNT';
+
+-- Екінші шотқа ақша қосу
+UPDATE Accounts 
+SET balance = balance + 10000 
+WHERE account_id = 'B_ACCOUNT';
+
+-- Өзгерісті бекіту
+COMMIT;`}
+]},
+{n:31,qs:[
+{t:'pm',q:'Cacoo, Draw.io бұлттық схема сервистерінің артықшылықтары + Инфологиялық және Даталогиялық модельдеу',
+a:`<b>Cacoo / Draw.io артықшылықтары:</b> Нақты уақытта бірнеше адам бір жобада жұмыс істейді, орнату керек емес, версиялар тарихы сақталады, ортақ сілтеме арқылы қолжетімді.<br><br>
+<b>Инфологиялық модельдеу:</b> Пәндік саланы зерттеп, нысандар мен байланыстарды (ER-диаграмма) логикалық сипаттау.<br><br>
+<b>Даталогиялық модельдеу:</b> Инфологиялық модельді ДҚБЖ (PostgreSQL, MySQL) форматтарына ауыстыру.`},
+{t:'sql',q:'SQL тапсырмасы: EXISTS — кітабы бар авторларды шығару',
+code:`SELECT name FROM Authors a
+WHERE EXISTS (
+    SELECT 1 FROM Books b WHERE b.author_id = a.id
+);`}
+]},
+{n:32,qs:[
+{t:'pm',q:'Ішкі тапсырмалар (Sub-tasks) иерархиясы + Деректер типін дұрыс таңдаудың маңызы',
+a:`<b>Ішкі тапсырмалар иерархиясы:</b> Project → Tasks → Sub-tasks. Күрделі тапсырманы кішігірім орындалатын бөліктерге бөлу прогресті бақылауды жеңілдетеді.<br><br>
+<b>Деректер типін таңдау:</b> TINYINT (1 байт) vs INT (4 байт) — миллиондаған жазбаларда жадты үнемдейді, сұраныс жылдамдығын арттырады. Дұрыс тип таңдау маңызды.`},
+{t:'sql',q:'SQL тапсырмасы: Тапсырыстар санын және бірегей тұтынушылар санын есептеу',
+code:`SELECT COUNT(*) AS total_orders, 
+       COUNT(DISTINCT customer_id) AS unique_customers 
+FROM Orders;`}
+]},
+{n:33,qs:[
+{t:'pm',q:'Ішкі сұраныстар түрлері (Скалярлық, Бағандық, Кестелік) + Модульдік принцип',
+a:`<b>Скалярлық:</b> Бір ғана мән қайтарады (WHERE salary > (SELECT AVG...)).<br>
+<b>Бағандық:</b> Бір бағанның мәндер тізімін қайтарады (WHERE id IN (SELECT...)).<br>
+<b>Кестелік:</b> Толық кесте қайтарады (FROM-да JOIN ретінде).<br><br>
+<b>Модульдік принцип:</b> Кодты блоктарға бөлу — қайта қолдану, қателерді тез табу, оқылымдылықты арттыру.`},
+{t:'sql',q:'SQL тапсырмасы: Students кестесінің құрылымын көру',
+code:`DESCRIBE Students; -- MySQL үшін
+
+-- Стандартты SQL:
+SELECT * FROM information_schema.columns 
+WHERE table_name = 'Students';`}
+]},
+{n:34,qs:[
+{t:'pm',q:'Визуализацияның маңызы + Kanban тақтасы',
+a:`<b>Визуализация:</b> Күрделі жүйелер мен деректер ағымын диаграмма түрінде көрсету — логиканы, "бөтелке мойын" жерлерді және өзара байланыстарды тез түсінуге көмектеседі.<br><br>
+<b>Kanban:</b> Тапсырмалар ағынын визуализациялайтын тақта. "To Do" → "In Progress" → "Done" сатылары арқылы жұмыстың қай жерде тоқтағанын көріп бақылай алады.`},
+{t:'sql',q:"SQL тапсырмасы: Employees кестесінен id=101 жазбаның жалақысы мен позициясын жаңарту",
+code:`UPDATE Employees 
+SET salary = 500000, position = 'Senior Developer' 
+WHERE id = 101;`}
+]},
+{n:35,qs:[
+{t:'pm',q:'CHECK шектеуі + Нормализация (1NF, 2NF)',
+a:`<b>CHECK шектеуі:</b> Бағанға шарт қою (мысалы, salary > 0). Деректердің тұтастығы мен сапасын автоматты бақылайды.<br><br>
+<b>1NF:</b> Әрбір ұяшықта тек бір мән болуы керек (атомарлық).<br>
+<b>2NF:</b> 1NF орындалады + барлық кілттік емес бағандар бастапқы кілтке толық тәуелді болуы тиіс.`},
+{t:'sql',q:'SQL тапсырмасы: Employees және Departments кестелерін INNER JOIN арқылы біріктіру',
+code:`SELECT * FROM Employees e
+INNER JOIN Departments d ON e.dept_id = d.id;`}
+]},
+{n:36,qs:[
+{t:'pm',q:'Scrum-master рөлі + SQL сұраныстарын оңтайландыру',
+a:`<b>Scrum-master:</b> Scrum процессін түсінуге көмектеседі, командаға кедергі болатын факторларды жояды (impediments), команданың өзін-өзі ұйымдастыруын қамтамасыз етеді.<br><br>
+<b>Оңтайландыру:</b> Индекстер іздеу уақытын қысқартады. Артық JOIN-дерден қашу — деректерді алдын ала сүзгіден өткізу арқылы жүктемені азайту.`},
+{t:'sql',q:'SQL тапсырмасы: Students кестесінен CASE WHEN арқылы өтті/өтпеді белгілеу',
+code:`SELECT name, 
+       CASE WHEN score > 50 THEN 'Өтті' 
+            ELSE 'Өтпеді' 
+       END AS result 
+FROM Students;`}
+]},
+{n:37,qs:[
+{t:'pm',q:'Графтар мен ағаштарды ДҚ-да сақтау + Тәуелділікті басқару',
+a:`<b>Графтар мен ағаштар:</b> Иерархиялық құрылымдарды (санаттар, меню) "Adjacency List" (parent_id арқылы) немесе "Nested Sets" әдістерімен сақтайды.<br><br>
+<b>Тәуелділікті басқару:</b> Бір тапсырма басталмас бұрын алдыңғысы бітуі керек (Gantt диаграммасы). Ресурстарды дұрыс бөлуге және мерзімнен кешікпеуге көмектеседі.`},
+{t:'sql',q:"SQL тапсырмасы: 'History' пәнінен 50-ден төмен баға алған студенттер",
+code:`SELECT s.name FROM Students s
+JOIN Grades g ON s.id = g.student_id
+WHERE g.subject = 'History' AND g.score < 50;`}
+]},
+{n:38,qs:[
+{t:'pm',q:'Тізімдер мен массивтер айырмашылығы + Reporting (есеп беру)',
+a:`<b>Массивтер:</b> Жадта қатарлас, индекс бойынша жылдам O(1). Тізімдер: жадтың кез келген жерінде, қосу/өшіру икемді, бірақ іздеу баяуырақ.<br><br>
+<b>Reporting (есеп беру):</b> Деректерді GROUP BY (топтау), ORDER BY (сұрыптау) және форматтау (TO_CHAR, CONCAT) арқылы есеп дайындайды.`},
+{t:'sql',q:"SQL тапсырмасы: Employees кестесінен аты 'A'-дан басталып, телефоны '05'-пен аяқталатын",
+code:`SELECT * FROM Employees 
+WHERE name LIKE 'A%' AND phone LIKE '%05';`}
+]},
+{n:39,qs:[
+{t:'pm',q:'Agile манифестінің «Адамдар және қарым-қатынас» құндылығы + One-to-Many байланысы',
+a:`<b>Agile құндылығы:</b> Процесстер мен құралдардан гөрі адамдар мен қарым-қатынасты жоғары қою. Нақты өнімді адамдар жасайды, ашық қарым-қатынас мәселелерді жылдам шешуге мүмкіндік береді.<br><br>
+<b>One-to-Many:</b> Parent кестенің Primary Key-і Child кестеде Foreign Key ретінде сақталады. Бір аталық жазбаның көптеген балалық жазбалары болады.`},
+{t:'sql',q:"SQL тапсырмасы: Products кестесінен 'Furniture' санатындағы, бағасы >70000 және запасы бар тауарлар",
+code:`SELECT * FROM Products 
+WHERE category = 'Furniture' 
+  AND price > 70000 
+  AND stock_quantity > 0;`}
+]},
+{n:40,qs:[
+{t:'pm',q:'Деректер базасы модельдерінің даму тарихы + Блок-сызбалар',
+a:`<b>Даму тарихы:</b> Иерархиялық (ағаш) → Желілік → 1970 жылдары Эдгар Кодд ұсынған реляциялық (кестелік) модель. Реляциялық модель деректерді икемді басқаруға жол ашты.<br><br>
+<b>Блок-сызбалар:</b> Алгоритмді, бизнес-процесті немесе деректер ағымын визуализациялайды. Техникалық құжаттамада жүйе архитектурасы мен алгоритм логикасын түсіндіру үшін қолданылады.`},
+{t:'sql',q:'SQL тапсырмасы: Subscribers кестесінен ескі жазбаларды жаңарту және жою',
+code:`UPDATE Subscribers 
+SET status = 'Inactive' 
+WHERE last_payment < '2021-01-01';
+
+DELETE FROM Subscribers 
+WHERE last_payment < '2021-01-01';`}
+]}
+];
+
+let cf='all';
+
+function updateResultInfo(displayed, total){
+  const info=document.getElementById('resultInfo');
+  if(!info) return;
+  if(displayed === 0) {
+    info.textContent = `0 нәтиже табылды`;
+  } else if(displayed === total) {
+    info.textContent = `${displayed} билет табылды`;
+  } else {
+    info.textContent = `${displayed} билет табылды (${total} жалпы)`;
+  }
+}
+
+function ren(list){
+  const c=document.getElementById('tlist');
+  const lbl={th:'Теориялық',pm:'Жоба/Архитектура',sql:'SQL тапсырмасы'};
+  const bc={th:'b1',pm:'b2',sql:'b3'};
+  const cards = list.map(t=>{
+    const qs=cf==='all'?t.qs:t.qs.filter(q=>q.t===cf);
+    if(!qs.length)return'';
+    const prev=qs[0].q.substring(0,60)+'…';
+    return`<div class="ticket">
+<div class="thead" onclick="tog(this)">
+  <span class="tnum">${t.n}-билет</span>
+  <span class="tprev">${prev}</span>
+  <span class="chev" aria-hidden="true">▾</span>
+</div>
+<div class="tbody">
+${qs.map((q,i)=>`<div class="qblock">
+<div class="qlabel"><span class="qnum">${i+1}-сұрақ</span><span class="badge ${bc[q.t]}">${lbl[q.t]}</span></div>
+<div class="qtitle">${q.q}</div>
+${q.a?`<div class="answer">${q.a}</div>`:''}
+${q.tbl?`<table class="tbl">${q.tbl.map((r,ri)=>`<tr>${r.map(c=>`<t${ri===0?'h':'d'}>${c}</t${ri===0?'h':'d'}>`).join('')}</tr>`).join('')}</table>`:''}
+${q.code?`<pre class="codeblock">${q.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>`:''}
+</div>${i<qs.length-1?'<hr class="divline">':''}`).join('')}
+</div></div>`;
+  }).filter(Boolean);
+  if(!cards.length){
+    c.innerHTML='<div class="nores"><span style="font-size:24px;display:block;margin:0 auto 8px">😔</span>Нәтиже табылмады</div>';
+  } else {
+    c.innerHTML=cards.join('');
+  }
+  updateResultInfo(cards.length, list.length);
+}
+
+function tog(h){
+  const b=h.nextElementSibling;
+  const c=h.querySelector('.chev');
+  b.classList.toggle('open');
+  c.classList.toggle('open');
+}
+
+function openAll(){
+  document.querySelectorAll('.ticket .tbody').forEach(b=>b.classList.add('open'));
+  document.querySelectorAll('.chev').forEach(c=>c.classList.add('open'));
+}
+
+function closeAll(){
+  document.querySelectorAll('.ticket .tbody').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.chev').forEach(c=>c.classList.remove('open'));
+}
+
+function sf(f,btn){
+  cf=f;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filt();
+}
+
+function filt(){
+  const q=document.getElementById('sinp').value.toLowerCase();
+  const r=T.filter(t=>{
+    if(!q)return true;
+    return(''+t.n).includes(q)||t.qs.some(s=>s.q.toLowerCase().includes(q)||(s.a||'').toLowerCase().includes(q));
+  });
+  ren(r);
+}
+
+ren(T);
+</script>
+</body>
+</html>
